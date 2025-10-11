@@ -193,6 +193,104 @@ footer {
   margin-top: 40px;
 }
 
+/* FAQ Section */
+.faq-section {
+  padding: 80px 20px;
+}
+
+.faq-section h2 {
+  font-size: 36px;
+  margin: 0 auto 30px;
+  max-width: 1200px;
+  color: #0b6623;
+  text-align: center;
+}
+
+/* Keep same color tone (salmon-like) while styling modern */
+:root {
+  --faq-bg: #cd907e; /* base salmon tile color */
+  --faq-bg-hover: #c0806d;
+  --faq-text: #ffffff;
+  --faq-border: #b57362;
+  --faq-content-bg: #fff;
+}
+
+.faq-accordion {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+
+.faq-item {
+  border: 1px solid var(--faq-border);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--faq-bg) 0%, #cb8f7d 100%);
+  overflow: hidden;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.faq-item[open] {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+}
+
+.faq-item > summary {
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+  padding: 18px 56px 18px 22px;
+  color: var(--faq-text);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: .2px;
+  user-select: none;
+}
+
+.faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item > summary::after {
+  content: "+";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.22);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 18px;
+  transition: transform .2s ease, background .2s ease;
+}
+
+.faq-item[open] > summary::after {
+  content: "–";
+  transform: translateY(-50%) rotate(0.001deg);
+  background: rgba(255,255,255,0.35);
+}
+
+.faq-item:hover > summary {
+  background: linear-gradient(180deg, var(--faq-bg-hover) 0%, #c48675 100%);
+}
+
+.faq-content {
+  background: var(--faq-content-bg);
+  color: #333;
+  border-top: 1px solid var(--faq-border);
+  padding: 16px 22px 22px;
+}
+
+.faq-content p {
+  margin: 0;
+  font-size: 16px;
+}
+
 @media (max-width: 768px) {
   .hero h1 {
     font-size: 36px;
